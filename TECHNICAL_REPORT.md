@@ -33,3 +33,8 @@ Every emitted folder in `generated_tasks/` contains the five required Harbor `0.
 - **Orchestration & Verification**: Python 3.10+, Harbor CLI (`harbor==0.25.*`), Docker Engine, Git CLI.
 - **Target Runtime**: Node.js 20, `pnpm`, TypeScript, Vitest (`colinhacks/zod`).
 - **AI Models**: Google Gemini (`gemini-2.5-pro` via `google-genai` SDK with structured JSON outputs) for dynamic blueprint planning, patch/test synthesis, and closed-loop Harbor error repair.
+
+## 6. Failure Cases & Documented Fixes
+- **Windows CRLF Line-Ending Mismatch in Docker Verifiers**: Generating `solve.sh` and `test.sh` on a Windows host initially wrote `\r\n` line endings, causing `/usr/bin/env: bash\r` errors inside `node:20-bookworm-slim`. Fixed by enforcing `newline="\n"` across all emitted Harbor task files.
+- **UTF-16 Surrogate Pair Splitting in `minEntropy`**: Standard `.length` indexing split multi-byte emojis into surrogate halves, inflating character counts and skewing Shannon entropy. Fixed by counting Unicode code points via `Array.from(value)`.
+- **Negative Zero (`-0`) Preservation in `clamp(0, 10)`**: JavaScript treats `-0 < 0` as `false`, allowing `-0` to bypass lower-bound clamping. Fixed with an explicit `Object.is(clamped, -0)` normalization check.

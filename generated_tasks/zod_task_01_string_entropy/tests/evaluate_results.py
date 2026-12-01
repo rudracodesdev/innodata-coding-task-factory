@@ -6,7 +6,8 @@ from pathlib import Path
 
 def main() -> None:
     report_path = Path("/tmp/vitest-report.json")
-    f2p_spec = json.loads(Path("/tests/fail_to_pass.json").read_text(encoding="utf-8"))
+    f2p_spec = json.loads(Path("/tests/fail_to_pass.json").read_text(encoding="utf-8", newline="
+"))
     expected_f2p = set(f2p_spec["tests"])
     feature_test_file = f2p_spec["test_file"]
 
@@ -14,7 +15,8 @@ def main() -> None:
         print("ERROR: Vitest JSON report missing", file=sys.stderr)
         sys.exit(1)
 
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8", newline="
+"))
     regression_failed = False
     f2p_passed = 0
 
@@ -39,7 +41,8 @@ def main() -> None:
 
     out_dir = Path("/logs/verifier")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "reward.txt").write_text(f"{reward}\n", encoding="utf-8")
+    (out_dir / "reward.txt").write_text(f"{reward}\n", encoding="utf-8", newline="
+")
     (out_dir / "metrics.json").write_text(
         json.dumps(
             {

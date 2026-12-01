@@ -7,7 +7,7 @@
       "license": "MIT",
       "language": "typescript",
       "default_ref": "v3.23.8",
-      "base_commit": "8483941193860565c1b86d10903b14d9f16025f6",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
       "docker_base_image": "node:20-bookworm-slim",
       "install_cmd": "corepack enable && pnpm install --frozen-lockfile && pnpm build",
       "test_cmd": "pnpm vitest run --reporter=json --outputFile=/tmp/vitest-report.json",

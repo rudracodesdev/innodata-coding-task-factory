@@ -1,0 +1,9 @@
+{
+  "test_file": "src/__tests__/coerce_duration.test.ts",
+  "tests": [
+    "coerce.durationMs parses single and compound unit strings",
+    "coerce.durationMs passes through finite non-negative numbers",
+    "coerce.durationMs rejects malformed strings negative values and invalid types",
+    "coerce.durationMs composes with downstream ZodNumber checks"
+  ]
+}

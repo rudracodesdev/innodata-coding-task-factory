@@ -1,0 +1,50 @@
+diff --git a/src/types.ts b/src/types.ts
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -1910,6 +1910,7 @@
+   minLength: { value: number; message?: string } | null;
+   maxLength: { value: number; message?: string } | null;
+   exactLength: { value: number; message?: string } | null;
++  uniqueBy?: { selector: (item: any) => unknown; message?: string } | null;
+ }
+ 
+ export class ZodArray<
+@@ -1968,6 +1969,24 @@
+     return ParseStatus.mergeArray(status, results).then((parsedArray) => {
+       if (!status.isAborted() && def.uniqueBy) {
+         const seen = new Set<unknown>();
+         for (let i = 0; i < parsedArray.length; i++) {
+           const key = def.uniqueBy.selector(parsedArray[i]);
+           if (seen.has(key)) {
+             addIssueToContext(ctx, {
+               code: ZodIssueCode.custom,
+               path: [i],
+               message: def.uniqueBy.message ?? "Duplicate array element detected",
+             });
+             status.dirty();
+           } else {
+             seen.add(key);
+           }
+         }
+       }
+       return { status: status.value, value: parsedArray };
+     });
+   }
+ 
+@@ -2016,6 +2035,17 @@
+     return this.min(1, message);
+   }
+ 
++  uniqueBy<K>(selector: (item: T["_output"]) => K, message?: errorUtil.ErrMessage) {
++    return new ZodArray({
++      ...this._def,
++      uniqueBy: {
++        selector,
++        ...errorUtil.errToObj(message ?? "Duplicate array element detected"),
++      },
++    });
++  }
++
+   static create = <T extends ZodTypeAny>(
+     schema: T,
+     params?: RawCreateParams

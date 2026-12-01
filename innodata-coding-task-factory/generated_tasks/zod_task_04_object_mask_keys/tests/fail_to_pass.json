@@ -1,0 +1,9 @@
+{
+  "test_file": "src/__tests__/object_mask.test.ts",
+  "tests": [
+    "mask redacts specified keys in parsed output without mutating input",
+    "mask supports custom replacement strings",
+    "mask validates masked fields before redaction",
+    "mask leaves omitted optional fields undefined"
+  ]
+}

@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Cloned starter repositories
+.workspace/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

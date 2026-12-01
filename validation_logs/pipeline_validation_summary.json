@@ -1,0 +1,183 @@
+{
+  "total_tasks": 5,
+  "valid_tasks": 0,
+  "all_nop_zero": false,
+  "all_oracle_one": false,
+  "tasks": [
+    {
+      "task_id": "zod_task_01",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
+      "nop_result": {
+        "task_id": "zod_task_01",
+        "agent": "nop",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 7.43,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "oracle_result": {
+        "task_id": "zod_task_01",
+        "agent": "oracle",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.79,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "repair_attempts": 0,
+      "mutation_results": [
+        {
+          "task_id": "zod_task_01",
+          "mutant_id": "invert_lt_to_gte",
+          "mutation_description": "Replaced ` < check.bits` with ` >= check.bits`",
+          "killed": true,
+          "mutant_reward": null
+        }
+      ],
+      "valid_package": false
+    },
+    {
+      "task_id": "zod_task_02",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
+      "nop_result": {
+        "task_id": "zod_task_02",
+        "agent": "nop",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 4.08,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "oracle_result": {
+        "task_id": "zod_task_02",
+        "agent": "oracle",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.8,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "repair_attempts": 0,
+      "mutation_results": [
+        {
+          "task_id": "zod_task_02",
+          "mutant_id": "corrupt_clamp_bound",
+          "mutation_description": "Replaced `clamped = check.min;` with `clamped = check.max + 999;`",
+          "killed": true,
+          "mutant_reward": null
+        }
+      ],
+      "valid_package": false
+    },
+    {
+      "task_id": "zod_task_03",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
+      "nop_result": {
+        "task_id": "zod_task_03",
+        "agent": "nop",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.77,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "oracle_result": {
+        "task_id": "zod_task_03",
+        "agent": "oracle",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.67,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "repair_attempts": 0,
+      "mutation_results": [
+        {
+          "task_id": "zod_task_03",
+          "mutant_id": "invert_seen_has",
+          "mutation_description": "Replaced `if (seen.has(key))` with `if (!seen.has(key))`",
+          "killed": true,
+          "mutant_reward": null
+        }
+      ],
+      "valid_package": false
+    },
+    {
+      "task_id": "zod_task_04",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
+      "nop_result": {
+        "task_id": "zod_task_04",
+        "agent": "nop",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.73,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "oracle_result": {
+        "task_id": "zod_task_04",
+        "agent": "oracle",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.77,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "repair_attempts": 0,
+      "mutation_results": [
+        {
+          "task_id": "zod_task_04",
+          "mutant_id": "skip_mask_assignment",
+          "mutation_description": "Replaced `copy[key] = replacement;` with `copy[key] = \"UNMASKED_LEAK\";`",
+          "killed": true,
+          "mutant_reward": null
+        }
+      ],
+      "valid_package": false
+    },
+    {
+      "task_id": "zod_task_05",
+      "base_commit": "ca42965df46b2f7e2747db29c40a26bcb32a51d5",
+      "nop_result": {
+        "task_id": "zod_task_05",
+        "agent": "nop",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 4.09,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "oracle_result": {
+        "task_id": "zod_task_05",
+        "agent": "oracle",
+        "reward": null,
+        "passed": false,
+        "duration_sec": 3.69,
+        "stdout": "",
+        "stderr": "Docker is not installed or not on PATH. Please install Docker and try again.\n",
+        "attempt": 1
+      },
+      "repair_attempts": 0,
+      "mutation_results": [
+        {
+          "task_id": "zod_task_05",
+          "mutant_id": "corrupt_duration_multiplier",
+          "mutation_description": "Replaced `s: 1000,` with `s: 1,`",
+          "killed": true,
+          "mutant_reward": null
+        }
+      ],
+      "valid_package": false
+    }
+  ]
+}

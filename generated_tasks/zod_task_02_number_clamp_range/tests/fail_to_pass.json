@@ -1,0 +1,9 @@
+{
+  "test_file": "src/__tests__/number_clamp.test.ts",
+  "tests": [
+    "clamp constrains values below min and above max",
+    "clamp preserves values within inclusive bounds and normalizes negative zero",
+    "clamp throws synchronously when min exceeds max",
+    "clamp still rejects NaN and non-numeric inputs"
+  ]
+}

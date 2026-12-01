@@ -1,0 +1,24 @@
+version = "1.0"
+
+[metadata]
+task_id = "zod_task_01"
+slug = "zod_task_01_string_entropy"
+title = "Add Shannon entropy validation check (`z.string().minEntropy()`)"
+orthogonality_axis = "validation_constraint"
+repository = "colinhacks/zod"
+git_url = "https://github.com/colinhacks/zod.git"
+base_commit = "ca42965df46b2f7e2747db29c40a26bcb32a51d5"
+license = "MIT"
+language = "typescript"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

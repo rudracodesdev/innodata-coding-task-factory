@@ -1,0 +1,32 @@
+diff --git a/src/types.ts b/src/types.ts
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -2760,6 +2760,21 @@
+     return new ZodObject({
+       ...this._def,
+       catchall: indexSchema,
+     });
+   }
+ 
++  mask<Mask extends { [k in keyof T]?: true }>(
++    maskMap: Mask,
++    replacement = "***"
++  ) {
++    return this.transform((val) => {
++      const copy: Record<string, unknown> = { ...val };
++      for (const key of Object.keys(maskMap)) {
++        if ((maskMap as Record<string, boolean>)[key] && copy[key] !== undefined) {
++          copy[key] = replacement;
++        }
++      }
++      return copy as {
++        [K in keyof T]: K extends keyof Mask
++          ? Mask[K] extends true
++            ? string
++            : T[K]["_output"]
++          : T[K]["_output"];
++      };
++    });
++  }
++
+   pick<Mask extends { [k in keyof T]?: true }>(

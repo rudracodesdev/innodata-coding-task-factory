@@ -1,0 +1,60 @@
+{
+  "default_repo": "zod",
+  "repositories": {
+    "zod": {
+      "name": "colinhacks/zod",
+      "git_url": "https://github.com/colinhacks/zod.git",
+      "license": "MIT",
+      "language": "typescript",
+      "default_ref": "v3.23.8",
+      "base_commit": "8483941193860565c1b86d10903b14d9f16025f6",
+      "docker_base_image": "node:20-bookworm-slim",
+      "install_cmd": "corepack enable && pnpm install --frozen-lockfile && pnpm build",
+      "test_cmd": "pnpm vitest run --reporter=json --outputFile=/tmp/vitest-report.json",
+      "source_root": "src",
+      "test_root": "src/__tests__",
+      "pass_to_pass_suites": [
+        "src/__tests__/string.test.ts",
+        "src/__tests__/number.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/object.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/base.test.ts"
+      ]
+    },
+    "click": {
+      "name": "pallets/click",
+      "git_url": "https://github.com/pallets/click.git",
+      "license": "BSD-3-Clause",
+      "language": "python",
+      "default_ref": "8.1.7",
+      "base_commit": "4235771210105393506941f92f64f14197524088",
+      "docker_base_image": "python:3.11-slim",
+      "install_cmd": "pip install -e . && pip install pytest pytest-json-report",
+      "test_cmd": "pytest --json-report --json-report-file=/tmp/pytest-report.json",
+      "source_root": "src/click",
+      "test_root": "tests",
+      "pass_to_pass_suites": [
+        "tests/test_basic.py",
+        "tests/test_options.py",
+        "tests/test_arguments.py"
+      ]
+    },
+    "jsoncpp": {
+      "name": "open-source-parsers/jsoncpp",
+      "git_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "license": "MIT",
+      "language": "cpp",
+      "default_ref": "1.9.6",
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "docker_base_image": "gcc:13-bookworm",
+      "install_cmd": "apt-get update && apt-get install -y cmake && cmake -B build -DJSONCPP_WITH_TESTS=ON && cmake --build build -j$(nproc)",
+      "test_cmd": "ctest --test-dir build --output-on-failure",
+      "source_root": "src/lib_json",
+      "test_root": "src/test_lib_json",
+      "pass_to_pass_suites": [
+        "jsontestrunner"
+      ]
+    }
+  }
+}

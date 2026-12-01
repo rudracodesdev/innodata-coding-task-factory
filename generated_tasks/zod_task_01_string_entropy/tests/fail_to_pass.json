@@ -1,0 +1,9 @@
+{
+  "test_file": "src/__tests__/string_entropy.test.ts",
+  "tests": [
+    "minEntropy accepts strings meeting Shannon entropy threshold",
+    "minEntropy rejects low-entropy repeated strings with custom issue",
+    "minEntropy counts multi-byte Unicode code points accurately",
+    "minEntropy handles empty strings and zero thresholds"
+  ]
+}

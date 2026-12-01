@@ -1,0 +1,39 @@
+diff --git a/src/types.ts b/src/types.ts
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -1135,6 +1135,7 @@
+   | { kind: "int"; message?: string }
+   | { kind: "multipleOf"; value: number; message?: string }
+   | { kind: "finite"; message?: string }
++  | { kind: "clamp"; min: number; max: number }
+   | {
+       kind: "max";
+       value: number;
+@@ -1220,6 +1221,13 @@
+           });
+           status.dirty();
+         }
++      } else if (check.kind === "clamp") {
++        let clamped = input.data;
++        if (clamped < check.min) clamped = check.min;
++        if (clamped > check.max) clamped = check.max;
++        if (Object.is(clamped, -0)) clamped = 0;
++        input.data = clamped;
++        if (ctx) ctx.data = clamped;
+       } else if (check.kind === "finite") {
+         if (!Number.isFinite(input.data)) {
+           ctx = this._getOrReturnCtx(input, ctx);
+@@ -1318,6 +1326,13 @@
+     return this._addCheck({ kind: "finite", ...errorUtil.errToObj(message) });
+   }
+ 
++  clamp(min: number, max: number) {
++    if (Number.isNaN(min) || Number.isNaN(max) || min > max) {
++      throw new Error("Invalid clamp bounds: min cannot exceed max");
++    }
++    return this._addCheck({ kind: "clamp", min, max });
++  }
++
+   safe(message?: errorUtil.ErrMessage) {
+     return this._addCheck({
+       kind: "min",

@@ -1,0 +1,9 @@
+{
+  "test_file": "src/__tests__/array_unique_by.test.ts",
+  "tests": [
+    "uniqueBy accepts arrays with distinct selector keys",
+    "uniqueBy reports all duplicate indices with custom issue paths",
+    "uniqueBy operates on transformed element outputs",
+    "uniqueBy accepts empty and single-element arrays"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "suites": [
+    "src/__tests__/coerce.test.ts",
+    "src/__tests__/number.test.ts"
+  ]
+}
